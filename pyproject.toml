@@ -1,0 +1,43 @@
+[project]
+name = "steamlogin"
+version = "0.1.0"
+description = "Steam account login and switch helper"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["steam", "sdk", "account-switcher", "windows"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+steamlogin = "steamlogin.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/steamlogin"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/pyproject.toml",
+    "/src",
+    "/tests",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
